@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Скачайте слой зданий района Ольгино для мастер-класса МИИГАиК и сравните зоны охвата школ на интерактивной карте.">
+  <meta name="theme-color" content="#001a72">
+  <title>Где построить школу? · Мастер-класс МИИГАиК</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.2/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.2/dist/maplibre-gl.js"></script>
+  <script defer src="map.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="page masthead-inner">
+      <img class="logo" src="miigaik.svg" alt="МИИГАиК" width="168" height="47">
+      <a class="nav-link" href="#map-section">Карта мастер-класса</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div class="page hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Мастер-класс по геоанализу</p>
+          <h1 id="title">Где построить<br>школу?</h1>
+          <p class="intro">Скачайте слой зданий района Ольгино, чтобы исследовать, какие жилые дома уже находятся рядом со школами и где может пригодиться новая школа.</p>
+          <div class="download">
+            <a class="download-link" href="olgino_building.geojson" download="olgino_building.geojson">
+              <span class="download-icon" aria-hidden="true"></span> Скачать GeoJSON
+            </a>
+            <span class="file-name">olgino_building.geojson</span>
+          </div>
+        </div>
+        <div class="illustration" aria-hidden="true">
+          <div class="radar radar-blue"><i></i><i></i><i></i><b></b></div>
+          <div class="radar radar-red"><i></i><i></i><i></i><b></b></div>
+          <span class="plot-corner corner-top"></span>
+          <span class="plot-corner corner-bottom"></span>
+        </div>
+      </div>
+    </section>
+
+    <section id="map-section" class="page map-section" aria-labelledby="map-title">
+      <div class="map-heading">
+        <h2 id="map-title">Школы в Ольгино</h2>
+        <p>Выберите красную точку, чтобы сравнить охват возможной школы с охватом существующих.</p>
+      </div>
+      <div class="map-layout">
+        <div class="map-frame">
+          <div id="map" aria-label="Интерактивная карта школ в Ольгино"></div>
+          <p id="map-status" role="status">Загружаем карту…</p>
+        </div>
+        <aside class="map-panel" aria-label="Легенда и варианты размещения">
+          <h3>Зоны охвата</h3>
+          <table class="legend">
+            <thead><tr><th scope="col">Радиус</th><th scope="col">Школы</th><th scope="col">Варианты</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">200 м</th><td><span class="swatch blue strong"></span></td><td><span class="swatch red strong"></span></td></tr>
+              <tr><th scope="row">500 м</th><td><span class="swatch blue medium"></span></td><td><span class="swatch red medium"></span></td></tr>
+              <tr><th scope="row">700 м</th><td><span class="swatch blue light"></span></td><td><span class="swatch red light"></span></td></tr>
+            </tbody>
+          </table>
+          <p class="home-key"><span aria-hidden="true"></span> Жилые дома вне существующих зон</p>
+          <div class="option-area">
+            <h3>Варианты размещения</h3>
+            <div id="options" class="options"></div>
+            <p id="selection" aria-live="polite">Выберите точку на карте или вариант из списка.</p>
+          </div>
+        </aside>
+      </div>
+      <p class="method">Радиусы отложены по прямой от центроидов зданий школ. Варианты подобраны по числу жилых домов, которые находятся за пределами существующих зон и попадают в радиус 700 м от новой точки. В расчёт входят здания, обозначенные в исходном слое как жилые. Точки предназначены для учебного сравнения.</p>
+    </section>
+  </main>
+
+  <footer class="page footer"><span>МИИГАиК</span><span>Мастер-класс «Где построить школу?»</span></footer>
+</body>
+</html>
